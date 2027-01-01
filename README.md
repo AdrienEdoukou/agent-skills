@@ -6,6 +6,14 @@ Twenty skills to work better with AI assistants. A skill is a page of instructio
 
 They work in Claude Code as a plugin, and in any assistant that reads the [Agent Skills](https://agentskills.io) format.
 
+## What you gain
+
+<a href="docs/results.md"><img src="images/gain.webp" alt="49 of 57 answers meet every criterion with the skills, 19 of 57 without."></a>
+
+**With the skills, 49 answers out of 57 meet every criterion on the first try. Without them, 19.** That is 2.6 times as many, so you have far fewer answers to send back. Each one takes a little longer (36 seconds on average, against 30) and costs 5% more.
+
+I wrote the tests myself, and they are small: one model, three runs each. Five of them show no difference at all. The [full results](docs/results.md) show everything, including what does not help.
+
 ## Install
 
 ```
@@ -169,12 +177,6 @@ One sentence in, a painting on a gallery wall out.
 </td>
 </tr>
 </table>
-
-## Do they help?
-
-I measured it. The same request goes to Claude Sonnet 5.6, 3 times with the skills and 3 times without, and each answer is read against criteria written before the results.
-
-**With the skills, 96% of the criteria are met. Without them, 68%.** Two of the 22 tests favor the skills by design. Without those two, it is 97% against 74%. Five tests show no difference at all. The [full results](docs/results.md) show everything, including what does not help.
 
 ## What I care about
 

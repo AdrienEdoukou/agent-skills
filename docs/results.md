@@ -4,6 +4,14 @@ Each test sends the same request to Claude Sonnet 5.6, three times with the skil
 
 **With the skills: 96%. Without: 68%.** Two of the 22 tests favor the skills by design, as explained below. Without those two, it is **97% against 74%**.
 
+## Right on the first try
+
+<img src="../images/gain.webp" alt="49 of 57 answers meet every criterion with the skills, 19 of 57 without.">
+
+An answer that misses one point has to be asked again. So this counts the answers that meet **every** criterion of their test: 49 of 57 with the skills, 19 of 57 without. It leaves out the two tests that favor the skills and the one where readings are missing, so 19 tests remain.
+
+On those tests, an answer takes 36 seconds on average with the skills and 30 without. It costs 5% more, because Claude reads the skill first. The skills do not make Claude faster. They spare you some of the second requests.
+
 These are small tests: three runs, one model, requests I wrote myself. A gap of 10 points on one line can be luck. Run them on your own work before you believe them.
 
 ## Test by test
