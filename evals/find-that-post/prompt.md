@@ -1,0 +1,1 @@
+I saw a reel, maybe two years ago, of an engineer on a bike with reversed handlebars: you turn left and it goes right. I think he said it took him a few weeks to learn, and then he could not ride a normal bike anymore. Who is it and where is the original?

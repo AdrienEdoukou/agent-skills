@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 2,
+  "method": "actual_seconds / midpoint_estimate_seconds; first sample sets it; later samples use a 0.35 weight, ratios limited to 0.25..2.50",
+  "coefficient": 1.0,
+  "sampleCount": 0,
+  "confidence": "low",
+  "records": [],
+  "pending": []
+}

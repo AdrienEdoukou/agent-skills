@@ -1,0 +1,49 @@
+{
+  "name": "edoukou-skills",
+  "version": "2.0.0",
+  "description": "Twenty skills to work better with AI: clear prompts, honest answers, checked results, and answers from your own files with their source.",
+  "author": {
+    "name": "Adrien Edoukou",
+    "url": "https://github.com/AdrienEdoukou"
+  },
+  "repository": "https://github.com/AdrienEdoukou/agent-skills",
+  "license": "MIT",
+  "keywords": [
+    "skills",
+    "mcp",
+    "retrieval",
+    "prompting",
+    "verification",
+    "design"
+  ],
+  "mcpServers": {
+    "documents": {
+      "command": "python3",
+      "args": [
+        "${CLAUDE_PLUGIN_ROOT}/mcp/documents.py",
+        "documents=${user_config.documents_folder}"
+      ]
+    },
+    "memory": {
+      "command": "python3",
+      "args": [
+        "${CLAUDE_PLUGIN_ROOT}/mcp/documents.py",
+        "memory=${user_config.memory_folder}"
+      ]
+    }
+  },
+  "userConfig": {
+    "documents_folder": {
+      "type": "directory",
+      "title": "Folder to search",
+      "description": "Claude can search and read the documents in this folder, and only in this folder. Leave it empty to turn this off.",
+      "required": false
+    },
+    "memory_folder": {
+      "type": "directory",
+      "title": "Memory folder",
+      "description": "Plain notes about you that Claude may look up. Leave it empty to turn this off.",
+      "required": false
+    }
+  }
+}

@@ -1,0 +1,1 @@
+Design an icon for Relay, a small tool that passes tasks from one AI assistant to another and never runs the same task twice. I want to choose between four directions. Write them in this folder as direction-1.svg, direction-2.svg, direction-3.svg and direction-4.svg.

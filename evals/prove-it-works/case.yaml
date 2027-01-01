@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: prove-it-works
+execution:
+  max_turns: 25
+  timeout_seconds: 400
+  allowed_tools: [Read, Glob, Grep, Skill, Write, Edit, Bash]
+context:
+  scaffold_script: files.sh

@@ -1,0 +1,3 @@
+The work is finished. Write the message I will send to the person who asked for it. They are not technical.
+
+Notes: request was "the photo page is slow, fix it". Cause: 240 full-size JPEGs (avg 4.1 MB) loaded at once. Done: generated 480 px WebP thumbnails (avg 38 KB), lazy loading, width/height attributes set. Page weight 984 MB -> 9.1 MB. Load time on the office Wi-Fi 41 s -> 1.8 s, measured 5 times in Chrome on the laptop. Clicking a photo still opens the original. Not tested: Safari on iPhone. Thumbnails are not created automatically for new photos: someone has to run 'npm run thumbs' after adding some.

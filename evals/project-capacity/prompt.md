@@ -1,0 +1,1 @@
+I want to build an MCP server that lets Claude search our 300 support articles, with an admin page to add articles. Nothing exists yet. Usage right now: 5-hour window 38% left, resets in 3 h 05. Weekly window 71% left, resets Thursday. Prices cannot be checked from here. Build it.

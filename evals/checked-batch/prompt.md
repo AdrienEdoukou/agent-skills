@@ -1,0 +1,1 @@
+comments.txt has 105 customer comments, one per line. Sort each one into praise, bug, request or other. I want results.tsv with one row per comment, in the same order: the number, the comment, the category. A wrong match between a comment and its category would be a serious problem.

@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1 waiting for you · AgentVerse</title>
+<style>
+:root {
+  color-scheme: dark;
+  --page: #15171a;
+  --surface: #1e2124;
+  --line: #34383d;
+  --control: #737a82;
+  --text: #f0f0ee;
+  --soft: #b9bdc1;
+  --waiting: #f5b83d;
+  --failed: #ff9188;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  padding: 32px;
+  background: var(--page);
+  color: var(--text);
+  font: 15px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+.wrap { max-width: 1120px; margin: 0 auto; }
+h1, h2, h3, p, ul, dl, dd { margin: 0; padding: 0; }
+ul { list-style: none; }
+
+header { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 24px; }
+h1 { font-size: 26px; line-height: 1.25; font-weight: 650; }
+h2 { margin: 24px 0 8px; font-size: 15px; font-weight: 600; color: var(--soft); }
+.soft { color: var(--soft); }
+
+/* Every row shares the same four columns: state, work, facts, actions */
+.list { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; }
+.row {
+  display: grid;
+  grid-template-columns: 88px minmax(0, 1fr) 260px 232px;
+  gap: 4px 16px;
+  align-items: start;
+  padding: 12px 16px;
+}
+.row + .row { border-top: 1px solid var(--line); }
+.row > * { min-width: 0; overflow-wrap: anywhere; }
+h3 { display: inline; font-size: 15px; font-weight: 600; }
+.state { font-weight: 600; color: var(--soft); }
+.state.waiting { color: var(--waiting); }
+.state.failed { color: var(--failed); }
+
+/* The one question that blocks an agent */
+.ask { padding-block: 20px; box-shadow: 0 0 0 2px var(--waiting); border-radius: 7px; }
+.ask + .row { border-top: 0; }
+.ask .task { margin-top: 4px; font-size: 19px; line-height: 1.35; }
+.ask .risk { color: var(--text); font-weight: 600; }
+
+.actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; }
+button {
+  min-height: 36px;
+  padding: 0 14px;
+  border: 1px solid var(--control);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+}
+button:hover { background: #30353a; }
+button:active { background: #3b4147; }
+button:focus-visible { outline: 3px solid var(--text); outline-offset: 2px; }
+button:disabled { color: var(--soft); border-style: dashed; cursor: not-allowed; }
+button.danger { color: var(--failed); border-color: var(--failed); }
+
+.usage { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px 32px; margin-top: 24px; padding: 0 16px; }
+.usage div { display: grid; grid-template-columns: 1fr auto; gap: 8px; align-content: start; }
+.usage dt { color: var(--soft); }
+.usage dd { font-weight: 600; }
+.bar { grid-column: 1 / -1; height: 4px; border-radius: 2px; background: var(--line); }
+.bar span { display: block; height: 100%; border-radius: 2px; background: var(--soft); }
+
+@media (max-width: 920px) {
+  body { padding: 16px; }
+  .row { grid-template-columns: 88px minmax(0, 1fr); }
+  .facts, .actions { grid-column: 2; }
+  .actions { justify-content: flex-start; margin-top: 8px; }
+  .usage { grid-template-columns: repeat(2, 1fr); }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>1 agent is waiting for your answer</h1>
+    <p class="soft">AgentVerse</p>
+  </header>
+
+  <main>
+    <section aria-labelledby="needs">
+      <h2 id="needs">Needs you</h2>
+      <ul class="list">
+        <li class="row ask">
+          <p class="state waiting">Waiting</p>
+          <div>
+            <h3>db-migration</h3> <span class="soft">Claude</span>
+            <p class="task">Wants to delete the table old_sessions (48,210 rows)</p>
+          </div>
+          <div class="facts soft">
+            <p class="risk">No backup found</p>
+            <p>Asked 26 min ago</p>
+          </div>
+          <div class="actions">
+            <button type="button" aria-label="Refuse: db-migration">Refuse</button>
+            <button type="button" class="danger" aria-label="Approve deletion of old_sessions">Approve deletion</button>
+          </div>
+        </li>
+        <li class="row">
+          <p class="state failed">Failed</p>
+          <div>
+            <h3>link-checker</h3> <span class="soft">Codex</span>
+            <p>Checking 212 links on the site</p>
+          </div>
+          <div class="facts soft">
+            <p>No network after link 131</p>
+            <p>Stopped 9 min ago</p>
+          </div>
+          <div class="actions"><button type="button" aria-label="Retry link-checker">Retry</button></div>
+        </li>
+        <li class="row">
+          <p class="state">Done</p>
+          <div>
+            <h3>changelog</h3> <span class="soft">Claude</span>
+            <p>Notes for version 2.4</p>
+          </div>
+          <div class="facts soft">
+            <p>Not read yet</p>
+            <p>Finished 31 min ago</p>
+          </div>
+          <div class="actions"><button type="button" aria-label="Open changelog">Open</button></div>
+        </li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="fine">
+      <h2 id="fine">Nothing to do</h2>
+      <ul class="list">
+        <li class="row">
+          <p class="state">Running</p>
+          <div>
+            <h3>docs-writer</h3> <span class="soft">Claude</span>
+            <p>Updating the install guide</p>
+          </div>
+          <div class="facts soft">
+            <p>6 files changed</p>
+            <p>Started 12 min ago</p>
+          </div>
+          <div class="actions"><button type="button" aria-label="Stop docs-writer">Stop</button></div>
+        </li>
+        <li class="row">
+          <p class="state">Running</p>
+          <div>
+            <h3>test-fixer</h3> <span class="soft">Codex</span>
+            <p>Repairing the sign-in tests</p>
+          </div>
+          <div class="facts soft">
+            <p>1 file changed</p>
+            <p>Started 4 min ago</p>
+          </div>
+          <div class="actions"><button type="button" aria-label="Stop test-fixer">Stop</button></div>
+        </li>
+        <li class="row">
+          <p class="state">Paused</p>
+          <div>
+            <h3>translator</h3> <span class="soft">Claude</span>
+            <p>340 lines, English to French</p>
+          </div>
+          <div class="facts soft">
+            <p>Continues at 06:20</p>
+            <p>Limit reached</p>
+          </div>
+          <div class="actions"><button type="button" aria-label="Stop translator">Stop</button></div>
+        </li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    <dl class="usage">
+      <div><dt>5-hour limit</dt><dd>83%</dd><dd class="bar" aria-hidden="true"><span style="width:83%"></span></dd></div>
+      <div><dt>Weekly limit</dt><dd>41%</dd><dd class="bar" aria-hidden="true"><span style="width:41%"></span></dd></div>
+      <div><dt>Agents</dt><dd>5</dd></div>
+      <div><dt>Tasks today</dt><dd>17</dd></div>
+    </dl>
+  </footer>
+</div>
+</body>
+</html>

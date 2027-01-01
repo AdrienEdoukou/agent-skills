@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <title>Relay 4: one passes</title>
+  <clipPath id="c"><rect width="1024" height="1024" rx="230"/></clipPath>
+  <g clip-path="url(#c)">
+    <rect width="1024" height="1024" fill="#12463D"/>
+    <rect y="256" width="384" height="192" fill="#F3E9D2"/>
+    <rect y="576" width="1024" height="192" fill="#F3E9D2"/>
+    <rect x="448" width="128" height="512" fill="#F29A2E"/>
+    <rect x="448" y="832" width="128" height="192" fill="#F29A2E"/>
+  </g>
+</svg>

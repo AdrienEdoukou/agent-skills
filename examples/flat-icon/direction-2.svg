@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <title>Relay 2: moved, not copied</title>
+  <clipPath id="c"><rect width="1024" height="1024" rx="230"/></clipPath>
+  <g clip-path="url(#c)">
+    <rect width="1024" height="1024" fill="#1A1C1E"/>
+    <rect width="480" height="480" fill="#F3E9D2"/>
+    <rect x="544" y="544" width="480" height="480" fill="#F3E9D2"/>
+    <circle cx="256" cy="256" r="144" fill="#1A1C1E"/>
+    <circle cx="768" cy="768" r="144" fill="#F0532D"/>
+  </g>
+</svg>

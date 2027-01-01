@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <title>Relay 3: two shifts</title>
+  <rect width="1024" height="1024" rx="230" fill="#F2B632"/>
+  <path d="M64 480a320 320 0 0 1 640 0z" fill="#1D2433"/>
+  <path d="M320 544a320 320 0 0 0 640 0z" fill="#F7EEDB"/>
+</svg>

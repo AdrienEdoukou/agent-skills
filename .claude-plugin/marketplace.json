@@ -1,0 +1,15 @@
+{
+  "name": "edoukou",
+  "description": "Skills by Adrien Edoukou.",
+  "owner": {
+    "name": "Adrien Edoukou",
+    "url": "https://github.com/AdrienEdoukou"
+  },
+  "plugins": [
+    {
+      "name": "edoukou-skills",
+      "description": "Twenty skills to work better with AI: clear prompts, honest answers, checked results, and answers from your own files with their source.",
+      "source": "./"
+    }
+  ]
+}
